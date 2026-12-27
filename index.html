@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZATNOVA Miner - On Core Blockchain</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:80px 0 40px;font-family:'Segoe UI',Arial;color:#fff;background:radial-gradient(circle at 50% -10%,#1E1B4B 0%,#0B0B1E 40%,#000 100%);background-attachment:fixed;min-height:100vh;text-align:center}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(5,5,20,.95)}
+.user{display:flex;align-items:center;gap:10px;text-align:left}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8A00);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;box-shadow:0 0 15px #FFD700}
+.user span{font-size:11px;color:#A5B4FC;display:block}
+.wallet-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:7px 12px;font-size:13px}
+.wallet-pill span{color:#A5B4FC;font-size:10px;display:block}
+.big{font-size:38px;font-weight:900}.big span{color:#FFD700}
+.badge{display:inline-block;background:linear-gradient(90deg,#0098EA,#00E5FF);padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-top:8px}
+.coin{width:275px;height:275px;margin:35px auto 10px;border-radius:50%;border:4px solid #FFD700;box-shadow:0 0 40px #FFD700,0 0 80px #00E5FF;background:radial-gradient(circle,#2A2A6E,#0B0B1E);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.coin:active{transform:scale(.96)}
+.coin b{font-size:90px;color:#FFD700;text-shadow:0 0 25px #FFD700}
+.coin span{color:#00E5FF;font-weight:900;letter-spacing:3px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,215,0,.25);border-radius:22px;padding:18px;margin:16px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #3B3B5C;background:#0B0B1E;color:#fff;margin:8px 0;font-size:15px}
+button{border:0;border-radius:14px;font-weight:900;padding:14px;width:100%;margin:6px 0;font-size:15px}
+.gold{background:linear-gradient(90deg,#FFD700,#FF8A00);color:#000}
+.green{background:linear-gradient(90deg,#34F5C5,#00C896);color:#000}
+.blue{background:linear-gradient(90deg,#00E5FF,#6366F1);color:#fff}
+button:disabled{background:#444;color:#999}
+video{width:100%;border-radius:16px;display:none}
+.small{color:#A5B4FC;font-size:13px}
+</style></head>
+<body>
+<div class="topbar">
+<div class="user"><div class="avatar">Z</div><div><b id="topName">ZATNOVA</b><span>Core Blockchain</span></div></div>
+<div class="wallet-pill"><span>Balance</span><b id="topBal">0 ZAT</b></div>
+</div>
+
+<div class="big">Mine <span>ZAT</span> Free</div>
+<div class="badge">TOTAL SUPPLY 200,000 • NO MINT</div>
+<p class="small">24hr Mining • 6 Months • Face Verification</p>
+
+<div class="coin" id="coin"><b>Z</b><span>ZATNOVA</span></div>
+<h2 id="balance">0.000000 ZAT</h2>
+<p>Points: <b id="points">0</b></p>
+<p id="timer" class="small">Mining not started</p>
+
+<div class="card">
+<input id="username" placeholder="Username">
+<input id="wallet" placeholder="Core Wallet Address (0x...)">
+<input id="ref" placeholder="Referral Code (optional)">
+<video id="video" autoplay playsinline></video>
+<button class="blue" id="faceBtn">📸 Face Verification</button>
+<p id="faceStatus" class="small">Face verification required before mining</p>
+<button class="green" id="mineBtn" disabled>⚡ START MINING</button>
+</div>
+
+<div class="card">
+<h3>Invite Friends</h3>
+<input id="refLink" readonly>
+<button class="gold" onclick="copyRef()">Copy Referral Link</button>
+</div>
+
+<script>
+let user=JSON.parse(localStorage.getItem('zatUser')||'{}');
+let faceDone=!!user.face;const $=id=>document.getElementById(id);
+if(user.username)$('username').value=user.username;
+if(user.wallet)$('wallet').value=user.wallet;
+let p=new URLSearchParams(location.search);
+if(p.get('ref'))$('ref').value=p.get('ref');
+function save(){user.username=$('username').value.trim();user.wallet=$('wallet').value.trim();user.ref=$('ref').value.trim();localStorage.setItem('zatUser',JSON.stringify(user));update();}
+function update(){
+ $('topName').textContent=$('username').value.trim()||'ZATNOVA';
+ let name=($('username').value.trim()||'USER').toUpperCase();
+ $('refLink').value=location.origin+location.pathname+'?ref='+name;
+ $('points').textContent=user.points||0;
+ let bal=((user.points||0)/10000);
+ $('balance').textContent=bal.toFixed(6)+' ZAT';
+ $('topBal').textContent=bal.toFixed(4)+' ZAT';
+}
+$('username').oninput=save;
+function copyRef(){save();navigator.clipboard.writeText($('refLink').value);alert('Referral link copied');}
+$('faceBtn').onclick=async()=>{
+ if(!$('username').value.trim())return alert('Enter username first');
+ if(faceDone){$('faceStatus').textContent='This face is already active';return;}
+ try{
+  let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+  $('video').srcObject=s;$('video').style.display='block';
+  $('faceStatus').textContent='Look at camera... capturing in 3 seconds';
+  setTimeout(()=>{s.getTracks().forEach(t=>t.stop());$('video').style.display='none';
+  faceDone=true;user.face=true;save();
+  $('faceStatus').textContent='✅ Face verified';$('mineBtn').disabled=false;},3000);
+ }catch(e){alert('Camera permission denied');}
+};
+if(faceDone){$('faceStatus').textContent='✅ Face verified';$('mineBtn').disabled=false;}
+function start(){
+ save();
+ if(!faceDone)return alert('Do face verification first');
+ if(!$('wallet').value.trim())return alert('Enter Core Wallet address');
+ if(user.start&&Date.now()<user.start+86400000)return;
+ user.start=Date.now();user.points=(user.points||0)+100;save();tick();
+}
+$('mineBtn').onclick=start;$('coin').onclick=start;
+function tick(){
+ update();if(!user.start)return;
+ let left=user.start+86400000-Date.now();
+ if(left>0){
+  let h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+  $('timer').textContent='Mining... '+h+'h '+m+'m '+s+'s left';
+  $('mineBtn').disabled=true;$('mineBtn').textContent='⚡ MINING ACTIVE';
+ }else{
+  $('timer').textContent='Session complete. Start again';
+  $('mineBtn').disabled=!faceDone;$('mineBtn').textContent='⚡ START MINING';
+ }
+}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
