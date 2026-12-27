@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020617">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZATNOVA">
+<title>ZATNOVA Network</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href='data:application/manifest+json,{"name":"ZATNOVA Network","short_name":"ZATNOVA","start_url":".","display":"standalone","background_color":"%23020617","theme_color":"%23020617","icons":[{"src":"logo.jpg","sizes":"192x192","type":"image/jpeg"},{"src":"logo.jpg","sizes":"512x512","type":"image/jpeg"}]}'>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px 12px 50px;font-family:'Segoe UI',Arial;color:#fff;background:#020617;min-height:100vh;text-align:center}
+.card{background:linear-gradient(180deg,#07142B,#030B1D);border:1px solid rgba(56,189,248,.45);border-radius:34px;padding:34px 22px;max-width:520px;margin:10px auto}
+.logo{width:68px;height:68px;border-radius:20px;object-fit:cover;vertical-align:middle;border:1px solid rgba(56,189,248,.5)}
+.brand{font-size:32px;font-weight:900;vertical-align:middle;margin-left:12px}
+.badge{display:inline-block;margin:28px 0 8px;padding:11px 24px;border:1px solid #14B8A6;border-radius:24px;color:#2DD4BF;letter-spacing:3px;font-weight:800;font-size:14px;background:rgba(20,184,166,.12)}
+h1{font-size:40px;margin:18px 0 14px;line-height:1.25}
+.sub{color:#CBD5E1;font-size:18px;line-height:1.55}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(56,189,248,.55);border-radius:24px;padding:20px;margin:28px 0;text-align:left;background:rgba(15,23,42,.6)}
+.codebox small{color:#38BDF8;letter-spacing:2px;font-weight:800;font-size:13px;line-height:1.5}
+.codebox .auto{color:#2DD4BF}
+.codebox b{font-size:34px;letter-spacing:4px;display:block;margin-top:10px}
+.copy{padding:16px 18px;border-radius:16px;border:1px solid #334155;background:#0F223D;color:#fff;font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #2A3B55;background:#081120;color:#fff;margin:7px 0;font-size:15px}
+.btn{width:100%;padding:19px;border:0;border-radius:20px;font-size:18px;font-weight:900;cursor:pointer;margin-top:12px}
+.play{background:linear-gradient(90deg,#0EA5E9,#14B8A6);color:#fff}
+.dark{background:rgba(30,41,59,.75);color:#E2E8F0;border:1px solid #334155;line-height:1.4}
+.green{background:linear-gradient(90deg,#7CFFB2,#00C896);color:#02150C}
+.gold{background:linear-gradient(90deg,#FFD700,#FF8A00);color:#000}
+.blue{background:linear-gradient(90deg,#00E5FF,#6366F1);color:#fff}
+.link{color:#00CFFF;font-weight:700;cursor:pointer}
+.small{color:#8FE8B5;font-size:13px}.hidden{display:none}
+.stats{display:flex;gap:12px;margin-top:26px}
+.stat{flex:1;background:rgba(30,41,59,.65);border-radius:20px;padding:18px 6px;color:#CBD5E1;font-size:15px;line-height:1.45}
+.stat b{color:#38BDF8;font-size:18px;display:block;margin-bottom:6px}
+.footer{color:#94A3B8;margin-top:26px;line-height:1.6;font-size:15px}
+.footer span{color:#38BDF8}
+.label{letter-spacing:4px;font-size:13px;color:#CFFFE0;font-weight:700;margin-top:20px}
+.balance{font-size:48px;font-weight:900;color:#7CFFB2;text-shadow:0 0 22px rgba(43,255,136,.8)}
+.balance small{font-size:19px;color:#2BFF88}
+.coin-wrap{width:250px;height:250px;margin:22px auto;border-radius:50%;border:1px solid rgba(43,255,136,.3);display:flex;align-items:center;justify-content:center;perspective:800px}
+.coin{width:205px;height:205px;border-radius:50%;overflow:hidden;border:3px solid #2BFF88;box-shadow:0 0 35px rgba(43,255,136,.75);cursor:pointer}
+.coin img{width:100%;height:100%;object-fit:cover;display:block}
+.spinning{animation:spin 2.2s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.hash{color:#7FA98C;font-family:monospace;font-size:13px}
+video{width:100%;border-radius:16px;display:none}
+</style></head>
+<body>
+
+<div id="invite">
+<div class="card">
+<img class="logo" src="logo.jpg"><span class="brand">ZATNOVA Network</span><br>
+<span class="badge">● OFFICIAL INVITATION</span>
+<h1>Claim Your +300 ZAT<br>Bonus</h1>
+<p class="sub">Install ZATNOVA App — your invite code will be automatically applied during sign-up.</p>
+<div class="codebox">
+<div><small>INVITE<br>CODE</small> &nbsp;<small class="auto">✓ AUTO-APPLIED ON<br>INSTALL</small><b id="inviteCode">ZATNOVA</b></div>
+<button class="copy" onclick="copyCode()">Copy Code</button>
+</div>
+<button class="btn play" id="installBtn" onclick="installApp()">⬇&nbsp; Install ZATNOVA App</button>
+<button class="btn dark" onclick="goLogin()">Already Installed? Open ZATNOVA<br>App</button>
+<div class="stats">
+<div class="stat"><b>+300 ZAT</b>Welcome<br>Bonus</div>
+<div class="stat"><b>6 Games</b>100% Ad-Free</div>
+<div class="stat"><b>Top 50</b>Weekly<br>League</div>
+</div>
+<p class="footer">Official link · <span>zatnova network</span><br>Virtual in-app community rewards. No purchase required.</p>
+</div>
+</div>
+
+<div id="auth" class="hidden">
+<div class="card">
+<img class="logo" src="logo.jpg"><span class="brand">ZATNOVA</span>
+<h1 id="authTitle">Create your account</h1>
+<p class="sub">Join ZATNOVA and start mining in minutes.</p>
+<input id="username" placeholder="Username">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="wallet" placeholder="Core Wallet Address (0x...)">
+<input id="ref" placeholder="Referral Code (optional)">
+<button class="btn green" id="authBtn" onclick="auth()">Create Account</button>
+<p style="color:#B8C6DB">Already a Zatnovian? <span class="link" id="switchLink" onclick="switchMode()">Login Instead</span></p>
+</div>
+</div>
+
+<div id="dash" class="hidden">
+<div class="card">
+<img class="logo" src="logo.jpg"><span class="brand">ZATNOVA</span>
+<p class="small">Welcome, <b id="topName"></b> · Core Blockchain</p>
+<div class="label">YOUR ZAT BALANCE</div>
+<div class="balance"><span id="balance">0.000000</span> <small>ZAT</small></div>
+<p class="small">0.010000 ZAT/hr · 950 H/s · 3x boost</p>
+<div class="coin-wrap"><div class="coin" id="coin"><img src="logo.jpg"></div></div>
+<p><span style="color:#2BFF88">●</span> <span id="status">Not mining</span> · <span id="elapsed">0:00</span> · <b id="earned" style="color:#7CFFB2">+0.000000 ZAT</b></p>
+<p class="hash" id="hash">hash -</p>
+<p class="small">Points: <b id="points">0</b> · 24hr Mining · 6 Months</p>
+<video id="video" autoplay playsinline></video>
+<button class="btn blue" id="faceBtn">📸 Face Verification</button>
+<p id="faceStatus" class="small">Face verification required before mining</p>
+<button class="btn green" id="mineBtn" disabled>⚡ Start Mining</button>
+</div>
+<div class="card">
+<h3>Invite Friends, Earn +300 ZAT</h3>
+<input id="refLink" readonly>
+<button class="btn gold" onclick="copyRef()">Copy Referral Link</button>
+<p class="link" onclick="logout()">Logout</p>
+</div>
+</div>
+
+<script>
+let user=JSON.parse(localStorage.getItem('zatUser')||'{}');
+let mode='signup',faceDone=!!user.face,deferred=null;const $=id=>document.getElementById(id);
+const RATE=0.01/3600;
+let p=new URLSearchParams(location.search);
+let invite=p.get('referral')||p.get('ref')||'ZATNOVA';
+$('ref').value=invite=='ZATNOVA'?'':invite;
+$('inviteCode').textContent=invite.toUpperCase();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+async function installApp(){
+ if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;goSignup();}
+ else{alert('Tap ⋮ menu, then Install app / Add to Home screen');goSignup();}
+}
+function copyCode(){navigator.clipboard.writeText(invite.toUpperCase());alert('Invite code copied');}
+function goSignup(){$('invite').classList.add('hidden');$('auth').classList.remove('hidden');}
+function goLogin(){goSignup();if(mode=='signup')switchMode();}
+function switchMode(){
+ mode=mode=='signup'?'login':'signup';
+ $('authTitle').textContent=mode=='signup'?'Create your account':'Welcome back';
+ $('authBtn').textContent=mode=='signup'?'Create Account':'Login';
+ $('switchLink').textContent=mode=='signup'?'Login Instead':'Sign Up Instead';
+}
+function save(){localStorage.setItem('zatUser',JSON.stringify(user));update();}
+function auth(){
+ if(!$('username').value.trim())return alert('Enter username');
+ if(!$('email').value.trim())return alert('Enter email');
+ if(!$('password').value.trim())return alert('Enter password');
+ if(mode=='signup'&&!$('wallet').value.trim())return alert('Enter Core Wallet address');
+ let isNew=!user.username;
+ user.username=$('username').value.trim();
+ user.email=$('email').value.trim();
+ user.wallet=$('wallet').value.trim()||user.wallet;
+ user.ref=$('ref').value.trim();
+ if(isNew&&user.ref&&!user.bonus){user.points=(user.points||0)+300;user.bonus=true;}
+ user.logged=true;save();showDash();
+}
+function logout(){user.logged=false;save();location.reload();}
+function showDash(){$('invite').classList.add('hidden');$('auth').classList.add('hidden');$('dash').classList.remove('hidden');update();}
+function earned(){return user.start?Math.min((Date.now()-user.start)/1000,86400)*RATE:0;}
+function update(){
+ if(!user.logged)return;
+ $('topName').textContent=user.username||'ZATNOVA';
+ $('refLink').value=location.origin+location.pathname+'?referral='+(user.username||'USER');
+ $('points').textContent=user.points||0;
+ $('balance').textContent=((user.balance||0)+earned()).toFixed(6);
+ $('earned').textContent='+'+earned().toFixed(6)+' ZAT';
+ if(user.start){
+  let s=Math.floor((Date.now()-user.start)/1000);
+  $('elapsed').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('status').textContent='Mining';$('coin').classList.add('spinning');
+  $('mineBtn').disabled=false;$('mineBtn').textContent='■ Stop & claim';
+ }else{
+  $('status').textContent='Not mining';$('coin').classList.remove('spinning');
+  $('mineBtn').disabled=!faceDone;$('mineBtn').textContent='⚡ Start Mining';
+ }
+}
+function copyRef(){navigator.clipboard.writeText($('refLink').value);alert('Referral link copied');}
+$('faceBtn').onclick=async()=>{
+ if(faceDone){$('faceStatus').textContent='This face is already active';return;}
+ try{
+  let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
+  $('video').srcObject=s;$('video').style.display='block';
+  $('faceStatus').textContent='Look at camera... capturing in 3 seconds';
+  setTimeout(()=>{s.getTracks().forEach(t=>t.stop());$('video').style.display='none';
+  faceDone=true;user.face=true;save();
+  $('faceStatus').textContent='✅ Face verified';update();},3000);
+ }catch(e){alert('Camera permission denied');}
+};
+if(faceDone)$('faceStatus').textContent='✅ Face verified';
+function toggle(){
+ if(user.start){
+  user.balance=(user.balance||0)+earned();
+  user.points=(user.points||0)+100;
+  delete user.start;save();alert('Claimed to your balance');return;
+ }
+ if(!faceDone)return alert('Do face verification first');
+ user.start=Date.now();
+ $('hash').textContent='hash '+Math.random().toString(16).slice(2,10)+'...'+Math.random().toString(16).slice(2,8);
+ save();
+}
+$('mineBtn').onclick=toggle;$('coin').onclick=toggle;
+if(user.logged)showDash();
+setInterval(update,1000);
+</script>
+</body></html>
